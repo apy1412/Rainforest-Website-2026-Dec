@@ -393,6 +393,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .problem-head { grid-column: 1 / span 12; margin-bottom: clamp(48px, 6vw, 96px); }
 .problem-head h2 { color: var(--signal); max-width: 16ch; }
 .problem-shot { grid-column: 1 / -1; margin-bottom: clamp(40px, 5vw, 80px); }
+/* Cables: background matches the page, so it runs edge to edge with no visible frame */
+.problem-shot { margin-inline: calc(50% - 50vw); margin-top: clamp(-60px, -3vw, -20px); }
+.problem-shot .shot-frame { aspect-ratio: 2 / 1; border-radius: 0; background: none; -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 97%, transparent); mask-image: linear-gradient(transparent, #000 5%, #000 97%, transparent); }
+.problem-shot figcaption { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+@media (max-width: 700px) { .problem-shot .shot-frame { aspect-ratio: 5 / 4; } .problem-shot img { object-position: 44% 50%; } }
 .problem-side { grid-column: 1 / span 3; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .problem-side .star { color: var(--signal); width: 64px; height: 64px; }
 .problem-list { grid-column: 5 / span 8; }
@@ -938,3 +943,7 @@ fieldset.field { border: 0; border-bottom: 1px solid var(--line-light); margin: 
 @media (max-width: 900px) and (max-height: 500px) {
   .hero-media { width: min(46vw, 380px); left: auto; right: 3%; transform: none; top: 84px; }
 }
+
+/* Cables wipe in from the tangle to the single line */
+.js-motion .problem-shot .shot-frame { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(0.6, 0, 0.2, 1); }
+.js-motion .problem-shot.in .shot-frame { clip-path: inset(0); }
