@@ -1,4 +1,4 @@
-import os, re
+import hashlib, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
@@ -29,7 +29,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=CSSV">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body class="page-{key}">
@@ -115,7 +115,7 @@ FOOTER = """
   <div class="foot-logo">""" + LOGO + """</div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=JSV"></script>
 </body>
 </html>
 """
@@ -125,5 +125,8 @@ for fn in sorted(os.listdir(os.path.join(HERE, "pages"))):
     meta, body = src.split("\n---\n", 1)
     m = dict(re.findall(r"^(\w+):\s*(.*)$", meta, re.M))
     html = HEAD.format(title=m["title"], desc=m["desc"], key=fn[:-5]) + header(fn) + '\n<main id="main">\n' + body.strip() + "\n</main>\n" + FOOTER
+    # version the css/js by content, so browsers never pair a new page with an old stylesheet
+    for tag, name in (("CSSV", "styles.css"), ("JSV", "script.js")):
+        html = html.replace("?v=" + tag, "?v=" + hashlib.md5(open(os.path.join(OUT, name), "rb").read()).hexdigest()[:8])
     open(os.path.join(OUT, fn), "w").write(html)
     print("wrote", fn)

@@ -945,5 +945,5 @@ fieldset.field { border: 0; border-bottom: 1px solid var(--line-light); margin: 
 }
 
 /* Cables wipe in from the tangle to the single line */
-.js-motion .problem-shot .shot-frame { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(0.6, 0, 0.2, 1); }
+.js-motion .problem-shot .shot-frame { clip-path: inset(0 55% 0 0); transition: clip-path 1.8s cubic-bezier(0.6, 0, 0.2, 1); }
 .js-motion .problem-shot.in .shot-frame { clip-path: inset(0); }
