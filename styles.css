@@ -224,13 +224,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   pointer-events: none;
   transition: color .3s var(--ease);
 }
-.site-header[data-tone="light"] { color: var(--ink); }
 .site-header { transition: color .3s var(--ease), transform .45s var(--ease), background-color .3s var(--ease); }
 .site-header .wrap { transition: padding .3s var(--ease); }
 .site-header.scrolled { pointer-events: auto; }
-.site-header.scrolled .wrap { padding-top: 14px; padding-bottom: 14px; align-items: center; }
-.site-header.scrolled[data-tone="dark"], .site-header.scrolled[data-tone="signal"] { background: rgba(11, 11, 11, 0.86); }
-.site-header.scrolled[data-tone="light"] { background: rgba(237, 236, 232, 0.9); }
+.site-header.scrolled .wrap, .site-header[data-tone="light"] .wrap { padding-top: 14px; padding-bottom: 14px; align-items: center; }
+/* One logo (lime and white) everywhere, so the bar is always dark; it also shows at the top of pages with a light hero */
+.site-header.scrolled, .site-header[data-tone="light"] { background: rgba(11, 11, 11, 0.92); }
 .site-header.scrolled { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .site-header.hidden { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .site-header.hidden { transform: none; } }
@@ -252,9 +251,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .logo { --logo-leaf: #d7fb44; --logo-text: #fff; display: block; height: auto; }
 .logo path { transition: fill .3s var(--ease); }
-.brand .logo { width: clamp(150px, 13vw, 184px); }
-.site-header[data-tone="light"] .logo { --logo-leaf: #147649; --logo-text: #0c2118; }
-.site-header[data-tone="signal"]:not(.scrolled) .logo { --logo-leaf: #fff; }
+.brand .logo { width: 136px; }
 
 .nav { grid-column: 4 / span 7; display: flex; justify-content: space-between; gap: 18px; }
 .nav a { position: relative; white-space: nowrap; }

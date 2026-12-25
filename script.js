@@ -102,8 +102,7 @@
     if (!header) return;
     var c = bgAt(header.offsetHeight / 2 + 8);
     var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
-    var orange = c[0] > 200 && c[1] < 120; // lime leaves would clash on orange
-    header.setAttribute("data-tone", lum > 0.55 ? "light" : orange ? "signal" : "dark");
+    header.setAttribute("data-tone", lum > 0.55 ? "light" : "dark");
   }
   /* Hide on scroll down, return with a solid bar on scroll up */
   var lastY = window.scrollY, ticking = false;
