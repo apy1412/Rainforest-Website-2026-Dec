@@ -586,6 +586,9 @@ figure + .shot { margin-top: clamp(32px, 3.4vw, 56px); }
 .js-motion .shot-frame { clip-path: inset(14% 7% 14% 7% round var(--radius)); transition: clip-path 1.3s var(--ease); }
 .js-motion .shot.in .shot-frame { clip-path: inset(0 0 0 0 round var(--radius)); }
 @media (max-width: 700px) { .shot-frame { min-height: 250px; width: 100%; } }
+/* Show the full picture: no edge crop, no scroll drift */
+.shot-whole .shot-frame { min-height: 0; background: #04190f; }
+.shot-whole .shot-frame img { top: 0; height: 100%; transform: none; }
 
 /* ---------- Generic two-col text ---------- */
 
