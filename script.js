@@ -124,19 +124,11 @@
   window.addEventListener("resize", tone);
   tone();
 
-  /* Our Approach: stage tiles jump to their stage and highlight it */
-  var tiles = document.querySelectorAll(".track a");
+  /* Our Approach: highlight the stage a link jumps to */
   function flash(id) {
     var target = document.getElementById(id);
-    if (!target) return;
-    target.classList.remove("flash");
-    void target.offsetWidth;
-    target.classList.add("flash");
-    tiles.forEach(function (t) { t.classList.toggle("active", t.getAttribute("href") === "#" + id); });
+    if (target) target.classList.add("flash");
   }
-  tiles.forEach(function (t) {
-    t.addEventListener("click", function () { flash(t.getAttribute("href").slice(1)); });
-  });
   if (location.hash.indexOf("#stage-") === 0) flash(location.hash.slice(1));
 
   /* Artwork drifts a few percent as it crosses the viewport */
