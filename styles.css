@@ -879,7 +879,7 @@ fieldset.field { border: 0; border-bottom: 1px solid var(--line-light); margin: 
 .crossings-copy .body-lg { max-width: 52ch; margin: clamp(24px, 2.4vw, 40px) 0 clamp(32px, 3.6vw, 60px); color: rgba(255, 255, 255, 0.82); }
 .crossings .btn:not(:hover) span { background: #fff; color: var(--ink); }
 
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 640px; margin-bottom: clamp(32px, 3.6vw, 60px); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; max-width: 640px; margin-bottom: clamp(32px, 3.6vw, 60px); }
 .step { align-self: start; background: none; border: 0; padding: 14px 0; text-align: left; cursor: pointer; color: rgba(255, 255, 255, 0.72); font-weight: 600; font-size: 14px; line-height: 1.15; transition: color .3s var(--ease); }
 .step i { display: block; height: 4px; border-radius: 2px; margin-bottom: 12px; background: linear-gradient(var(--signal), var(--signal)) left / calc(var(--fill, 0) * 100%) 100% no-repeat, rgba(255, 255, 255, 0.24); }
 .step:hover, .step[aria-current="true"] { color: #fff; }
@@ -925,7 +925,7 @@ fieldset.field { border: 0; border-bottom: 1px solid var(--line-light); margin: 
   .crossings-copy, .phone-stage { grid-column: 1 / -1; }
   .phone-stage { margin: 48px 0 0; }
   .phone-leaves { width: 150%; }
-  .steps { gap: 6px; }
+  .steps { gap: 0 10px; }
   .step { font-size: 12.5px; }
 }
 

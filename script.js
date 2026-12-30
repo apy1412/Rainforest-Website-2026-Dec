@@ -146,18 +146,20 @@
     drift();
   }
 
-  /* Phone reel: plays only while visible; the five steps follow it and can seek it */
+  /* Phone reel: plays only while visible; the steps follow it and can seek it */
   var reel = document.getElementById("reel");
   if (reel) {
     var steps = document.querySelectorAll(".step"), toggle = document.querySelector(".reel-toggle");
     var stage = document.querySelector(".phone-stage"), phone = stage.querySelector(".phone");
     var wanted = !reduce;
-    var LENGTH = 16;
+    var LENGTH = 32;
+    var starts = [].map.call(steps, function (s) { return parseFloat(s.getAttribute("data-start")); });
     var paint = function () {
-      var p = reel.currentTime / (reel.duration || LENGTH) * steps.length;
+      var now = reel.currentTime;
       steps.forEach(function (s, i) {
-        s.firstElementChild.style.setProperty("--fill", Math.min(1, Math.max(0, p - i)).toFixed(3));
-        if (Math.floor(p) === i) s.setAttribute("aria-current", "true"); else s.removeAttribute("aria-current");
+        var end = i + 1 < starts.length ? starts[i + 1] : (reel.duration || LENGTH);
+        s.firstElementChild.style.setProperty("--fill", Math.min(1, Math.max(0, (now - starts[i]) / (end - starts[i]))).toFixed(3));
+        if (now >= starts[i] && now < end) s.setAttribute("aria-current", "true"); else s.removeAttribute("aria-current");
       });
       if (!reel.paused) requestAnimationFrame(paint);
     };
@@ -173,7 +175,7 @@
     toggle.addEventListener("click", function () { wanted = reel.paused; if (wanted) play(); else reel.pause(); });
     steps.forEach(function (s, i) {
       s.addEventListener("click", function () {
-        reel.currentTime = i * (reel.duration || LENGTH) / steps.length + 0.02;
+        reel.currentTime = starts[i] + 0.02;
         wanted = true; play();
       });
     });

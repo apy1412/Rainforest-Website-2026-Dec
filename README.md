@@ -13,7 +13,7 @@ Static, no dependencies. Eight pages: `index`, `approach`, `capabilities`, `b2c`
 
 ## Artwork and video
 - `assets/img/` holds the 3D artwork (1800px plus a 900px version for phones). To replace one, keep the same two file names.
-- `assets/video/one-brand-many-crossings.mp4` plays in the phone on the home page: five scenes of equal length, matching the five step buttons under the text. A replacement should be about 720 x 1560, silent, and split into five equal scenes.
+- `assets/video/one-brand-nine-touchpoints.mp4` plays in the phone on the home page: nine scenes matching the nine step buttons under the text. A replacement should be about 720 x 1560 and silent; put the start time of each scene (in seconds) in the `data-start` of its button in `_src/pages/index.html`.
 - Motion is switched off for visitors who ask their device for reduced motion; the video then waits for the play button.
 
 ## Before launch
